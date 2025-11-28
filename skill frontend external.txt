@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Event Booking Example</title>
+</head>
+<body>
+  <h2>Event Booking Portal</h2>
+
+  <button id="rerender">Re-render Parent</button>
+
+  <div>
+    <button id="eventA">Book Event A</button>
+    <button id="eventB">Book Event B</button>
+  </div>
+
+  <script>
+    console.log("Page loaded – parent created");
+
+    // --- Simulated memoized callbacks (like useCallback) ---
+    const handleBookEventA = () => {
+      console.log("Event A booked!");
+    };
+
+    const handleBookEventB = () => {
+      console.log("Event B booked!");
+    };
+
+    // Attach handlers ONCE
+    document.getElementById("eventA").addEventListener("click", handleBookEventA);
+    document.getElementById("eventB").addEventListener("click", handleBookEventB);
+
+    // Simulate parent re-render
+    document.getElementById("rerender").addEventListener("click", () => {
+      console.log("Parent re-rendered… but handlers were NOT recreated");
+    });
+  </script>
+</body>
+</html>
